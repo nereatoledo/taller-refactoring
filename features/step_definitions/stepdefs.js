@@ -17,3 +17,10 @@ When('mando a imprimir el borderau', function () {
 Then('debería imprimir el borderau', function (expectedAnswer) {
    assert.equal(this.actualAnswer.trim(), expectedAnswer.trim());;
 });
+When('mando a imprimir el borderau en HTML', function () {
+   this.actualAnswer = print_the_bill.htmlStatement(this.invoice,this.play);
+});
+
+Then('debería imprimir el borderau en HTML', function (expectedAnswer) {
+   assert.equal(this.actualAnswer.trim(), expectedAnswer.trim());;
+});
