@@ -1,48 +1,16 @@
 const createStatementData = require("./createStatementData");
+const { PlainTextRenderer, HTMLRenderer, createCurrency } = require("./renderers");
 
-exports.printTheBIllText = function (invoice, plays) {
-    return renderPlainText(createStatementData(invoice, plays));
+exports.printTheBillText = function(invoice, plays, currencyType = "USD"){
+    const data = createStatementData(invoice, plays);
+    const currency = createCurrency(currencyType);
+    const renderer = new PlainTextRenderer(currency);
+    return renderer.render(data);
 }
 
-function renderPlainText(data) {
-    let result = `Statement for ${data.customer}\n`;
-
-    for (let perf of data.performances) {
-        result += `  ${perf.play.name}: ${format(perf.amount / 100, "USD")} (${perf.audience} seats)\n`;
-    }
-    result += `Amount owed is ${format(data.totalAmount / 100, "USD")}\n`;
-    result += `You earned ${data.totalVolumeCredits} credits\n`;
-    return result;
-
-    exports.printTheBIllHTML = function (invoice, plays) {
-        return 'A implementar..';
-    }
-}
-
-function format(aNumber, aCurrency) {
-    switch (aCurrency) {
-        case "USD":
-
-            return new Intl.NumberFormat("en-US",
-                {
-                    style: "currency", currency: aCurrency,
-                    minimumFractionDigits: 2
-                }).format(aNumber);
-
-        default:
-            break;
-    }
-}
-function renderHtml(data) {
-    let result = `<h1>Statement for ${data.customer}</h1>\n`;
-    result += "<table>\n";
-    result += "<tr><th>play</th><th>seats</th><th>cost</th></tr>\n";
-    for (let perf of data.performances) {
-        result += `<tr><td>${perf.play.name}</td><td>${perf.audience}</td>`;
-        result += `<td>${usd(perf.amount)}</td></tr>\n`;
-    }
-    result += "</table>\n";
-    result += `<p>Amount owed is <em>${usd(data.totalAmount)}</em></p>\n`;
-    result += `<p>You earned <em>${data.totalVolumeCredits}</em> credits</p>\n`;
-    return result;
+exports.htmlStatement = function(invoice, plays, currencyType = "USD"){
+    const data = createStatementData(invoice, plays);
+    const currency = createCurrency(currencyType);
+    const renderer = new HTMLRenderer(currency);
+    return renderer.render(data);
 }

@@ -6,5 +6,9 @@ var invoices = JSON.parse(dataInvoices);
 var print_the_bill = require('./statement.js');
 
 for (let invoice of invoices) {
-   console.log(print_the_bill.printTheBIllText(invoice,plays));
+   console.log("VERSIÓN TEXTO (USD)");
+   console.log(print_the_bill.printTheBillText(invoice, plays));
+   
+   console.log("VERSIÓN TEXTO (ARS)");
+   console.log(print_the_bill.printTheBillText(invoice, plays, "ARS"));
 }

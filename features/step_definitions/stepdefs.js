@@ -11,16 +11,25 @@ Given('la lista de obras', function (obras) {
 });
 
 When('mando a imprimir el borderau', function () {
-   this.actualAnswer = print_the_bill.printTheBIllText(this.invoice,this.play);
+   this.actualAnswer = print_the_bill.printTheBillText(this.invoice, this.play, "USD");
 });
 
 Then('debería imprimir el borderau', function (expectedAnswer) {
-   assert.equal(this.actualAnswer.trim(), expectedAnswer.trim());;
+   assert.equal(this.actualAnswer.trim(), expectedAnswer.trim());
 });
+
 When('mando a imprimir el borderau en HTML', function () {
-   this.actualAnswer = print_the_bill.htmlStatement(this.invoice,this.play);
+   this.actualAnswer = print_the_bill.htmlStatement(this.invoice, this.play, "USD");
 });
 
 Then('debería imprimir el borderau en HTML', function (expectedAnswer) {
-   assert.equal(this.actualAnswer.trim(), expectedAnswer.trim());;
+   assert.equal(this.actualAnswer.trim(), expectedAnswer.trim());
+});
+
+When('mando a imprimir el borderau en ARS', function () {
+   this.actualAnswer = print_the_bill.printTheBillText(this.invoice, this.play, "ARS");
+});
+
+Then('debería imprimir el borderau en ARS', function (expectedAnswer) {
+   assert.equal(this.actualAnswer.trim(), expectedAnswer.trim());
 });
