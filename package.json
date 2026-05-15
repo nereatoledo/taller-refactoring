@@ -1,0 +1,15 @@
+{
+  "name": "taller-refactoring",
+  "version": "1.0.0",
+  "description": "Taller de refactoring de la UNPSJB",
+  "license": "ISC",
+  "author": "nerea",
+  "type": "commonjs",
+  "main": "print-the-bill.js",
+  "scripts": {
+    "test": "cucumber-js"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^10.9.0"
+  }
+}
